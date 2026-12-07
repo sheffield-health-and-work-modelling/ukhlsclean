@@ -1,6 +1,6 @@
 #' Clean Smoking Variables
 #'
-#' Clean all variables related to smoking behaviour - current smoking status, smoking history, and
+#' Clean all variables related to smoking and vaping behaviour - current smoking status, smoking history, and
 #' level of cigarette consumption for current smokers.
 #'
 #' @param data Data table. Understanding Society data produced using the read functions.
@@ -15,7 +15,8 @@ clean_smoke <- function(data = NULL) {
   # =========================================================================
 
   is_wave_2_5 <- wave %in% c(2,5)
-  is_wave_6_14 <- wave %in% 6:14
+  is_wave_6_14_16 <- wave %in% c(6:14,16) ## skip wave 15 - no data collected
+  is_ecig_wave <- wave %in% c(7:14,16) ## skip wave 15 - no data collected
 
   data <- data[order(pidp, wave_no),]
 
@@ -57,12 +58,12 @@ clean_smoke <- function(data = NULL) {
   }
 
   # =========================================================================
-  # 3. WAVES 6 to 14 SMOKING STATUS
+  # 3. WAVES 6 to 14, 16- SMOKING STATUS
   # =========================================================================
 
   ### ---------- SMOKING STATUS
 
-  if (isTRUE(is_wave_6_14)){
+  if (isTRUE(is_wave_6_14_16)){
 
   data[smoker == 1, current_smoker := "smoker"]
   data[smoker == 2, current_smoker := "non_smoker"]
@@ -80,15 +81,18 @@ clean_smoke <- function(data = NULL) {
   # 4. OTHER SMOKERS IN HOUSEHOLD (DERIVED FROM CURRENT SMOKER)
   # =========================================================================
 
-  if (isTRUE(is_wave_2_5) | isTRUE(is_wave_6_14)) {
+  if (isTRUE(is_wave_2_5) | isTRUE(is_wave_6_14_16)) {
 
   # indicator for any other household smokers
   data[current_smoker == "smoker", smoke := 1]
   data[current_smoker == "non_smoker", smoke := 0]
   data[, num_smoker_hhold := sum(smoke, na.rm=TRUE), by = c("wave_no","hidp")]
-      # number of other smokers = number of smokers - respondent
+
+  # number of other smokers = number of smokers - respondent
+
   data[, num_othersmoker_hhold := num_smoker_hhold - smoke]
-      # create a binary indicator
+
+  # create a binary indicator
   data[num_othersmoker_hhold > 0, othersmoker_hhold := "yes"]
   data[num_othersmoker_hhold == 0, othersmoker_hhold := "no"]
 
@@ -110,39 +114,57 @@ clean_smoke <- function(data = NULL) {
     data[, ncigs := NA]
   }
 
+  # =========================================================================
+  # 6. VAPING
+  # =========================================================================
+
   #######################################################
   #### e-cigarette use (WAVES 7 - 12)
 
-  #if ("ecigs" %in% colnames(data)){
-  #  data[ecigs %in% 1, ecig := "never_used_ecig"]
-  #  data[ecigs %in% 2:3, ecig := "not_currently_using_ecig"]
-  #  data[ecigs %in% 4:5, ecig := "infrequent_ecig_use"]
-  #  data[ecigs %in% 6, ecig := "frequent_ecig_use"]
+  if (isTRUE(is_ecig_wave)){
 
-  #} else {
+    if ("ecigs1" %in% colnames(data)){
+    setnames(data, "ecigs1", "ecigs")
+    }
 
-  #  data[, ecig := NA]
-  #}
+  data[ecigs %in% 1:3, ecig_user := "no" ]
+  data[ecigs %in% 4:6, ecig_user := "yes" ]
+
+  data[ecigs %in% 1:4, ecig_user_monthly := "no" ]
+  data[ecigs %in% 5:6, ecig_user_monthly := "yes" ]
+
+  data[ecigs %in% 1:5, ecig_user_weekly := "no" ]
+  data[ecigs %in% 6, ecig_user_weekly := "yes" ]
+
+  data[ecigs %in% 1, ecig_ever := "no" ]
+  data[ecigs %in% 2:6, ecig_ever := "yes" ]
+
+  data[, ecig_frequency := factor(ecigs,
+                                  levels = 1:6,
+                                  labels = c("never","once or twice","former regular user",
+                                             "less than once a month", "less than once a week", "weekly")) ]
+
+  } else {
 
 
+    data[, ecig_user := NA]
+    data[, ecig_user_monthly := NA]
+    data[, ecig_user_weekly := NA]
+    data[, ecig_ever := NA]
+    data[, ecig_frequency := NA]
 
-  #if ("ecigs" %in% colnames(data)){
-  #  data[ecigs %in% 1:3, ecig_current := "non_ecig_user"]
-  #  data[ecigs %in% 4:6, ecig_current := "ecig_user"]
-
-  #} else {
-
-  #  data[, ecig_current := NA]
-  #}
+  }
 
 
   ##################
   ## RETAIN THE CLEANED VARIABLES
 
   final_data <- data[, c("pidp", "hidp", "wave_no",
-                         "current_smoker", "ncigs", "ever_smoked", "smk_age_start")]
+                         "current_smoker", "ncigs", "ever_smoked", "smk_age_start",
+                         "ecig_user", "ecig_user_monthly", "ecig_user_weekly", "ecig_ever", "ecig_frequency")]
 
-  var_names <- c("current_smoker", "ncigs", "ever_smoked", "smk_age_start")
+  var_names <- c("current_smoker", "ncigs", "ever_smoked", "smk_age_start",
+                 "ecig_user", "ecig_user_monthly", "ecig_user_weekly", "ecig_ever", "ecig_frequency")
 
   setnames(final_data, var_names, paste0("s_", var_names))
 
