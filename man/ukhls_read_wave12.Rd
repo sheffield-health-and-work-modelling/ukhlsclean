@@ -11,7 +11,7 @@ and Harmonised BHPS: Waves 1-18, 1991-2009. [data collection]. 17th Edition. UK 
 \usage{
 ukhls_read_wave12(
   root = c("X:/"),
-  file = "HAR_PR/PR/USoc/Data/SN6614_2024_12_02/tab/ukhls/",
+  file = "HAR_PR/PR/USoc/Data/SN6614_2026_07_12/tab/ukhls/",
   full = TRUE
 )
 }

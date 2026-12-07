@@ -11,7 +11,7 @@ ukhlsclean(
   root = "X:/",
   file = "HAR_PR/PR/USoc/Data/SN6614_2026_02_20/tab/ukhls",
   full = FALSE,
-  waves = 1:15,
+  waves = 1:16,
   ages = NULL,
   country = NULL,
   complete_vars = NULL,
@@ -45,9 +45,8 @@ ukhlsclean(
 Returns a new set of variables
 }
 \description{
-A wrapper function for applying all of the reading and cleaning functions, selecting the
-desired variables/observations for the analysis, and specifying complete case
-restrictions.
+A wrapper function for applying all of the reading and cleaning functions and specifying complete case
+restrictions. Currently cleans waves 1 to 16 of the Understanding Society data.
 }
 \details{
 UKDS Study Number: \href{https://beta.ukdataservice.ac.uk/datacatalogue/studies/study?id=6614}{Understanding Society: Waves 1-12, 2009-2021 and Harmonised BHPS: Waves 1-18, 1991-2009}
