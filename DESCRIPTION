@@ -1,6 +1,6 @@
 Package: ukhlsclean
 Type: Package
-Title: Data Wrangling for Understanding Society: The UK Household Longitudinal Study.
+Title: Data Cleaning for UKHLS Understanding Society.
 Version: 2.0.0
 Authors@R: 
     c(
@@ -23,7 +23,7 @@ License: GPL-3
 Encoding: UTF-8
 LazyData: true
 Depends: 
-    R (>= 2.10)
+    R (>= 3.5)
 Imports:
     data.table,
     magrittr,
