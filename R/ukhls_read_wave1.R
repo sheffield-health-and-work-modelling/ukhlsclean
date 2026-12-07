@@ -134,7 +134,7 @@ ukhls_read_wave1 <- function(
   # 3. Household File
   # ==========================================
 
-  cat(crayon::green("\tH'hold.."))
+  cat(crayon::green("\tHousehold..."))
 
   data.hhold <- data.table::fread(
     paste0(path, "/a_hhresp.tab"),
