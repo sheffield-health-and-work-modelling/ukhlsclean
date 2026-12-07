@@ -34,7 +34,7 @@
 #' @export
 ukhls_read_wave2 <- function(
   root = c("X:/"),
-  file = "HAR_PR/PR/USoc/Data/SN6614_2024_12_02/tab/ukhls/",
+  file = "HAR_PR/PR/USoc/Data/SN6614_2026_07_12/tab/ukhls/",
   full = TRUE
 ) {
 
@@ -109,7 +109,7 @@ ukhls_read_wave2 <- function(
   )
   colnames(data.income) <- sub("^b_", "", colnames(data.income))
 
-  data.income <- process_income_data(data.income = data.income)
+  data.income <- ukhlsclean::process_income_data(data.income = data.income)
 
   ### for individuals not in the income file set their benefit receipt variables equal to:
   ### - 0 if a full interview (ivfio = 1)
