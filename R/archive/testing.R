@@ -1,10 +1,11 @@
 
 library(data.table)
 library(tidyverse)
+library(ukhlsclean)
 
 #### read wave 16
 
-data <- ukhls_read_wave16(
+data <- ukhls_read_wave1(
     root = c("X:/"),
     file = "HAR_PR/PR/USoc/Data/SN6614_2026_12_07/tab/ukhls/",
     full = TRUE)
