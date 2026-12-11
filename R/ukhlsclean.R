@@ -22,7 +22,7 @@
 #' @export
 
 ukhlsclean <- function(root = "X:/",
-                       file = "HAR_PR/PR/USoc/Data/SN6614_2026_02_20/tab/ukhls",
+                       file = "HAR_PR/PR/USoc/Data/SN6614_2026_12_07/tab/ukhls",
                        full = FALSE,
                        waves = 1:16,
                        ages = NULL,
