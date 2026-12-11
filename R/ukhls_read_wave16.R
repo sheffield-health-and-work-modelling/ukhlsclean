@@ -34,7 +34,7 @@
 #' @export
 ukhls_read_wave16 <- function(
     root = c("X:/"),
-    file = "HAR_PR/PR/USoc/Data/SN6614_2026_07_12/tab/ukhls/",
+    file = "HAR_PR/PR/USoc/Data/SN6614_2026_12_07/tab/ukhls/",
     full = TRUE
 ) {
 
