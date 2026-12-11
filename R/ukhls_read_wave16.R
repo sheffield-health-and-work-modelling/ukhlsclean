@@ -98,7 +98,7 @@ ukhls_read_wave16 <- function(
   ## remove wave-specific prefix
   colnames(data) <- sub("^p_", "", colnames(data))
 
-  data[, wave_no := 15]
+  data[, wave_no := 16]
   data[, bhps_sample := ifelse(!is.na(pid),TRUE,FALSE)]
 
   # ==========================================
