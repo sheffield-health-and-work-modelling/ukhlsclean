@@ -22,6 +22,9 @@ Map_EQ5D3L_EQ5D5L <- function(data) {
   data[d_sex == "female", d_male := 0]
   data[d_sex == "male", d_male := 1]
 
+  ## drop anyone outside viable age range for the mapping
+  data <- data[d_age %in% 16:100,]
+
   input <- as.data.frame(data)
 
   input_df <- input[complete.cases(input[, c("d_age","d_male","h_eq5d_score")]), ]
