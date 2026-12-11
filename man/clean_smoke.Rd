@@ -10,6 +10,6 @@ clean_smoke(data = NULL)
 \item{data}{Data table. Understanding Society data produced using the read functions.}
 }
 \description{
-Clean all variables related to smoking behaviour - current smoking status, smoking history, and
+Clean all variables related to smoking and vaping behaviour - current smoking status, smoking history, and
 level of cigarette consumption for current smokers.
 }
