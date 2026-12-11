@@ -14,12 +14,12 @@ clean_health <- function(data = NULL) {
   # 1. SETUP & CONFIGURATION FLAGS
   # =========================================================================
 
-  is_swemwbs   <- wave %in% c(1,4,7,10,13)
-  is_wave7to15 <- wave %in% 7:15
-  is_wave2to15 <- wave %in% 2:15
+  is_swemwbs   <- wave %in% c(1,4,7,10,13,16)
+  is_use_questions <- wave >= 7
+  is_after_w1 <- wave >= 2
 
 
-  if(isTRUE(is_wave2to15)){
+  if(isTRUE(is_after_w1)){
 
     setnames(data,
   c("scsf1", "scsf2a", "scsf2b", "scsf3a", "scsf3b", "scsf4a", "scsf4b", "scsf5", "scsf6a", "scsf6b", "scsf6c", "scsf7"),
@@ -39,9 +39,9 @@ clean_health <- function(data = NULL) {
 
   ### individual has a long-standing illness/disability
 
-  data[, lt_sick_ill_disab := factor(health,
-                                     levels = 1:2,
-                                     labels = c("yes","no"))]
+  data[, illness12mth := factor(health,
+                                levels = 1:2,
+                                labels = c("yes","no"))]
 
   ### satisfaction with health
 
@@ -125,7 +125,7 @@ clean_health <- function(data = NULL) {
 
   ### Healthcare utilisation (W7 onwards)
 
-  if (is_wave7to15){
+  if (is_use_questions){
 
     merged_data[, gp_use := factor(hl2gp,
                                    levels = 0:4,
@@ -164,7 +164,7 @@ clean_health <- function(data = NULL) {
                  "sfstat", "sfmode", "sfstaira", "sfless", "sflimit", "sflesse", "sfcarful", "sfpainb", "sfcalm", "sfener", "sflow", "sfvisit",
                  "sf12_pcs","sf12_mcs",
                  "ghq12_0_to_36", "ghq12_0_to_12",
-                 "lt_sick_ill_disab", "care_hhold",
+                 "illness12mth", "care_hhold",
                  "life_sat", "health_sat",
                  "gp_use", "hosp_out", "hosp_in_days")
 
