@@ -75,7 +75,8 @@ ukhls_read_wave16 <- function(
   health_vars      <- Hmisc::Cs(p_health, p_aidhh, p_sclfsat1, p_sclfsato, p_sf12pcs_dv, p_sf12mcs_dv,
                                 p_scsf1, p_scsf2a, p_scsf2b, p_scsf3a, p_scsf3b, p_scsf4a, p_scsf4b, p_scsf5, p_scsf6a,
                                 p_scsf6b, p_scsf6c, p_scsf7,
-                                p_scghq1_dv,p_scghq2_dv)
+                                p_scghq1_dv,p_scghq2_dv,
+                                p_scwemwba, p_scwemwbb, p_scwemwbc, p_scwemwbd, p_scwemwbe, p_scwemwbf, p_scwemwbg, p_swemwbs_dv)
   health_cond_vars <- Hmisc::Cs(p_hcond1, p_hcond2, p_hcond3, p_hcond4, p_hcond5, p_hcond6, p_hcond7, p_hcond8, p_hcond10, p_hcond11, p_hcond12, p_hcond13, p_hcond14, p_hcond15, p_hcond16, p_hcond21,
 
                                 p_hcondnew1, p_hcondnew2, p_hcondnew3, p_hcondnew4, p_hcondnew5, p_hcondnew6, p_hcondnew7, p_hcondnew8, p_hcondnew10, p_hcondnew11, p_hcondnew12, p_hcondnew13, p_hcondnew14, p_hcondnew15, p_hcondnew16, p_hcondnew21,
