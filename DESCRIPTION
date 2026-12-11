@@ -28,5 +28,8 @@ Imports:
     data.table,
     magrittr,
     Hmisc,
-    bit64
+    bit64,
+    dplyr,
+    stringr,
+    purrr
 Config/roxygen2/version: 8.1.1
