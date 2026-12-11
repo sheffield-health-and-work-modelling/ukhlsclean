@@ -150,23 +150,23 @@ clean_health <- function(data = NULL) {
   ## RETAIN THE CLEANED VARIABLES
 
   final_data <- merged_data[, c("pidp", "hidp", "wave_no",
+                                "illness12mth", "care_hhold",
+                                "life_sat", "health_sat",
+                                "gp_use", "hosp_out", "hosp_in_days",
                                 "scwemwba","scwemwbb","scwemwbc","scwemwbd","scwemwbe","scwemwbf","scwemwbg","swemwbs_dv",
-                                "eq5d_score", "eqmob_est","eqcare_est","equact_est","eqpain_est","eqanx_est",
+                                "ghq12_0_to_36", "ghq12_0_to_12",
                                 "sfstat", "sfmode", "sfstaira", "sfless", "sflimit", "sflesse", "sfcarful", "sfpainb", "sfcalm", "sfener", "sflow", "sfvisit",
                                 "sf12_pcs","sf12_mcs",
-                                "ghq12_0_to_36", "ghq12_0_to_12",
-                                "lt_sick_ill_disab", "care_hhold",
-                                "life_sat", "health_sat",
-                                "gp_use", "hosp_out", "hosp_in_days")]
+                                "eq5d_score", "eqmob_est","eqcare_est","equact_est","eqpain_est","eqanx_est")]
 
-  var_names <- c("scwemwba","scwemwbb","scwemwbc","scwemwbd","scwemwbe","scwemwbf","scwemwbg","swemwbs_dv",
-                 "eq5d_score", "eqmob_est","eqcare_est","equact_est","eqpain_est","eqanx_est",
+  var_names <- c("illness12mth", "care_hhold",
+                 "life_sat", "health_sat",
+                 "gp_use", "hosp_out", "hosp_in_days",
+                 "scwemwba","scwemwbb","scwemwbc","scwemwbd","scwemwbe","scwemwbf","scwemwbg","swemwbs_dv",
+                 "ghq12_0_to_36", "ghq12_0_to_12",
                  "sfstat", "sfmode", "sfstaira", "sfless", "sflimit", "sflesse", "sfcarful", "sfpainb", "sfcalm", "sfener", "sflow", "sfvisit",
                  "sf12_pcs","sf12_mcs",
-                 "ghq12_0_to_36", "ghq12_0_to_12",
-                 "illness12mth", "care_hhold",
-                 "life_sat", "health_sat",
-                 "gp_use", "hosp_out", "hosp_in_days")
+                 "eq5d_score", "eqmob_est","eqcare_est","equact_est","eqpain_est","eqanx_est")
 
   setnames(final_data, var_names, paste0("h_", var_names))
 
