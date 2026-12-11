@@ -5,6 +5,21 @@
 #'
 "CoefficientMatrix"
 
+#' Coefficients Mapping EQ-5D-3L to 5L
+#'
+#' Coefficients used to map EQ-5D 3L to 5L.
+#' \href{https://sheffield.ac.uk/nice-dsu/methods-development/mapping-eq-5d-5l-3l?googsrc=ai-uk}{Sheffield NICE DSU}
+#'
+"Lookup3L_to_5L"
+
+#' Coefficients Mapping EQ-5D-5L to 3L
+#'
+#' Coefficients used to map EQ-5D 5L to 3L.
+#' \href{https://sheffield.ac.uk/nice-dsu/methods-development/mapping-eq-5d-5l-3l?googsrc=ai-uk}{Sheffield NICE DSU}
+#'
+"Lookup5L_to_3L"
+
+
 #' Population Counts
 #'
 #' Understanding Society weights are scaled to a mean of 1 among the relevant sample. Population count data can be used with the
