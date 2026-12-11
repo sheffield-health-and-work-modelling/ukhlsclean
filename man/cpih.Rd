@@ -5,7 +5,7 @@
 \alias{cpih}
 \title{Monthly Consumer Price Index}
 \format{
-A data frame with 442 observations and 3 variables.
+A data frame with 466 observations and 3 variables.
 \describe{
     \item{year}{}
     \item{month}{}
@@ -18,6 +18,6 @@ cpih
 \description{
 Monthly CPIH inflation series with a base month of January 2026. Data are obtained from the
 \href{https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l522/mm23}{ONS website}
-and the data were last updated 20-Feb-2026. Data are available up to Jan-2026.
+and the data were last updated 07-Dec-2026. Data are available up to Oct-2026.
 }
 \keyword{datasets}
