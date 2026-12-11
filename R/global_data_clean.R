@@ -53,14 +53,6 @@ global_data_clean <- function(data,
   #print("income")
   income <- ukhlsclean::clean_income(data = data)
 
-  ### health and well-being
-  #print("health and wellbeing")
-  health <- ukhlsclean::clean_health(data = data)
-
-  ### health conditions
-  #print("health conditions")
-  health_conditions <- ukhlsclean::clean_health_conditions(data = data)
-
   ### alcohol
   #print("alcohol")
   alcohol <- ukhlsclean::clean_alcohol(data = data)
@@ -73,6 +65,14 @@ global_data_clean <- function(data,
   #print("household")
   hhold <- ukhlsclean::clean_hhold(data = data, calendar_year = calendar_year, inflation = inflation)
 
+  ### health conditions
+  #print("health conditions")
+  health_conditions <- ukhlsclean::clean_health_conditions(data = data)
+
+  ### self-reported health and well-being
+  #print("health and wellbeing")
+  health <- ukhlsclean::clean_health(data = data)
+
   ######################
   ### Merge datasets ###
   #print("merge datasets")
@@ -83,17 +83,25 @@ global_data_clean <- function(data,
   merged_data <- merge(merged_data, work,              by = c("pidp", "hidp", "wave_no"))
   merged_data <- merge(merged_data, benefits,          by = c("pidp", "hidp", "wave_no"))
   merged_data <- merge(merged_data, income,            by = c("pidp", "hidp", "wave_no"))
-  merged_data <- merge(merged_data, health,            by = c("pidp", "hidp", "wave_no"))
-  merged_data <- merge(merged_data, health_conditions, by = c("pidp", "hidp", "wave_no"))
   merged_data <- merge(merged_data, alcohol,           by = c("pidp", "hidp", "wave_no"))
   merged_data <- merge(merged_data, smoke,             by = c("pidp", "hidp", "wave_no"))
   merged_data <- merge(merged_data, hhold,             by = c("pidp", "hidp", "wave_no"))
+  merged_data <- merge(merged_data, health_conditions, by = c("pidp", "hidp", "wave_no"))
+  merged_data <- merge(merged_data, health,            by = c("pidp", "hidp", "wave_no"))
+
+  ########################################################################
+  ### Apply mapping of EQ-5D-3L to EQ-5D-5L
+  ### (needs demographic and health data cleaning first )
+
+  mapped <- ukhlsclean::Map_EQ5D3L_EQ5D5L(merged_data)
+
+  merged_data2 <- merge(merged_data, mapped, by = "pidp", all.x = TRUE)
 
   ############################
   ### Apply data filtering ###
 
   final_data <- ukhlsclean::select_data(
-    data = merged_data,
+    data = merged_data2,
     ages = ages,
     country = country,
     complete_vars = complete_vars,
