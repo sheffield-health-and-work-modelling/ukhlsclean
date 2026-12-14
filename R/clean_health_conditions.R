@@ -18,7 +18,7 @@ clean_health_conditions <- function(data = NULL) {
   is_wave3to9   <- wave %in% 3:9
   is_wave10     <- wave == 10
   is_wave11to13 <- wave %in% 11:13
-  is_wave14to15 <- wave %in% 14:15
+  is_wave14to16 <- wave %in% 14:16
 
   # =========================================================================
   # 2. INIITAL HEALTH CONDITIONS REPORTED IN WAVE 1 AND MISSINGS IN WAVE 2
@@ -1164,7 +1164,7 @@ clean_health_conditions <- function(data = NULL) {
   # 7. UPDATING HEALTH CONDITIONS THROUGH WAVES 14-15 (permanence)
   # =========================================================================
 
-  if (is_wave14to15){
+  if (is_wave14to16){
 
     ## ========= RESPIRATORY CONDITIONS ================================== ##
 
