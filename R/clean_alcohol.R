@@ -51,9 +51,10 @@ clean_alcohol <- function(data = NULL) {
 
   ### score based on the sum of audit scores for c3-c5, if the individual has
   ### had a drink in the last 12 months (auditc1 == 1)
+  ### subtract 1 so each of the three responses are on a 0-4 scale, not 1-5
 
-  data[auditc1 == 1, audit_score := auditc3 + auditc4 + auditc5]
-  data[auditc1 == 2, audit_score := 0]
+  data[auditc1 == 1, audit_c_score := (auditc3-1) + (auditc4-1) + (auditc5-1)]
+  data[auditc1 == 2, audit_c_score := 0]
 
 
 
