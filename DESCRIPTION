@@ -1,7 +1,7 @@
 Package: ukhlsclean
 Type: Package
 Title: Data Cleaning for UKHLS Understanding Society.
-Version: 2.0.2
+Version: 2.0.3
 Authors@R: 
     c(
     person(given = "Damon",
