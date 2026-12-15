@@ -56,6 +56,13 @@ clean_alcohol <- function(data = NULL) {
   data[auditc1 == 1, audit_c_score := (auditc3-1) + (auditc4-1) + (auditc5-1)]
   data[auditc1 == 2, audit_c_score := 0]
 
+  ########################
+  # drinker-category
+
+  data[audit_c_score %in% 0:4, drinker_cat := "low_risk"]
+  data[audit_c_score %in% 5:7, drinker_cat := "increasing_risk"]
+  data[audit_c_score %in% 8:10, drinker_cat := "higher_risk"]
+  data[audit_c_score %in% 11:12, drinker_cat := "possible_dependence"]
 
 
   } else {
@@ -65,7 +72,8 @@ clean_alcohol <- function(data = NULL) {
   data[, auditc3_freq_drinks := NA]
   data[, auditc4_ndrinks := NA]
   data[, auditc5_freq_binge := NA]
-  data[, audit_score := NA]
+  data[, audit_c_score := NA]
+  data[, drinker_cat := NA]
 
   }
 
@@ -74,10 +82,10 @@ clean_alcohol <- function(data = NULL) {
 
   final_data <- data[, c("pidp", "hidp", "wave_no",
                          "current_abstainer", "always_abstainer",
-                         "auditc3_freq_drinks", "auditc4_ndrinks", "auditc5_freq_binge", "audit_score")]
+                         "auditc3_freq_drinks", "auditc4_ndrinks", "auditc5_freq_binge", "audit_c_score","drinker_cat")]
 
   var_names <- c("current_abstainer", "always_abstainer",
-                 "auditc3_freq_drinks", "auditc4_ndrinks", "auditc5_freq_binge", "audit_score")
+                 "auditc3_freq_drinks", "auditc4_ndrinks", "auditc5_freq_binge", "audit_c_score","drinker_cat")
 
   setnames(final_data, var_names, paste0("a_", var_names))
 
