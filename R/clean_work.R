@@ -17,20 +17,20 @@ clean_work <- function(data = NULL,
     # ==========================================
 
     # Basic hours worked (employees)
-    hrs_basic = jbhrs,
+    hrs_emp_excl_ot = jbhrs,
 
     # Basic hours + paid overtime (employees)
-    hrs_basic_paid_ot = as.integer(jbhrs) + fcoalesce(as.integer(jbotpd), as.integer(0)),
+    hrs_emp_incl_paid_ot = as.integer(jbhrs) + fcoalesce(as.integer(jbotpd), as.integer(0)),
 
     # Basic hours + all overtime, paid and unpaid (employees)
-    hrs_basic_all_ot = as.integer(jbhrs) + fcoalesce(as.integer(jbot), as.integer(0)),
+    hrs_emp_incl_all_ot = as.integer(jbhrs) + fcoalesce(as.integer(jbot), as.integer(0)),
 
     # Hours worked in self-employment
-    hrs_se = as.integer(jshrs),
+    hrs_semp = as.integer(jshrs),
 
     # Composite hours (Employed & Self-Employed)
     # Uses basic + paid OT for employees, and basic hours for self-employed
-    hrs_composite_main = fcoalesce(as.integer(jbhrs) + fcoalesce(as.integer(jbot), as.integer(0)), as.integer(jshrs)),
+    hrs_all = fcoalesce(as.integer(jbhrs) + fcoalesce(as.integer(jbot), as.integer(0)), as.integer(jshrs)),
 
     # ==========================================
     # 2. EARNINGS MEASURES (Gross Monthly)
@@ -44,10 +44,10 @@ clean_work <- function(data = NULL,
 
     # Composite monthly earnings from employment & self-employment
     # Method A: Official derived variable (includes main pay, SE, and 2nd jobs)
-    pay_composite_monthly = fimnlabgrs_dv,
+    pay_monthly = fimnlabgrs_dv,
 
     # Method B: Manual main-job composite (if you explicitly want to exclude second jobs)
-    pay_composite_main_only = fcoalesce(paygu_dv, seearngrs_dv)
+    pay_monthly_main_only = fcoalesce(paygu_dv, seearngrs_dv)
   )]
 
   # ==========================================
@@ -320,14 +320,14 @@ clean_work <- function(data = NULL,
   ## RETAIN THE CLEANED VARIABLES
 
   final_data <- data[, c("pidp", "hidp", "wave_no",
-                         "hrs_basic", "hrs_basic_paid_ot", "hrs_basic_all_ot", "hrs_se", "hrs_composite_main",
-                         "pay_emp_monthly","pay_se_monthly","pay_composite_monthly","pay_composite_main_only",
+                         "hrs_emp_excl_ot", "hrs_emp_incl_paid_ot", "hrs_emp_incl_all_ot", "hrs_semp", "hrs_all",
+                         "pay_emp_monthly","pay_se_monthly","pay_monthly","pay_monthly_main_only",
                          "nssec_3cat", "nssec_5cat", "nssec_8cat", "sic_1dig", "sic_2dig",
                          "soc00", "soc10", "soc10_1dig", "soc20",
                          "absent_sick", "absent_matleave", "absent_annualleave", "absent_other", "firm_size")]
 
-  var_names <- c("hrs_basic", "hrs_basic_paid_ot", "hrs_basic_all_ot", "hrs_se", "hrs_composite_main",
-                 "pay_emp_monthly","pay_se_monthly","pay_composite_monthly","pay_composite_main_only",
+  var_names <- c("hrs_emp_excl_ot", "hrs_emp_incl_paid_ot", "hrs_emp_incl_all_ot", "hrs_semp", "hrs_all",
+                 "pay_emp_monthly","pay_se_monthly","pay_monthly","pay_monthly_main_only",
                  "nssec_3cat", "nssec_5cat", "nssec_8cat", "sic_1dig", "sic_2dig",
                  "soc00", "soc10", "soc10_1dig", "soc20",
                  "absent_sick", "absent_matleave", "absent_annualleave", "absent_other", "firm_size")
